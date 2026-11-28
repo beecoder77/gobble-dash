@@ -253,7 +253,12 @@ window.GD = window.GD || {};
 
     setStatus('Gobble Dash loaded. Press Space or click to start the run.');
     var loop = function (now) {
-      frame(game, now);
+      // Never let one bad frame kill the run: log it and keep going.
+      try {
+        frame(game, now);
+      } catch (err) {
+        if (window.console && console.error) console.error(err);
+      }
       window.requestAnimationFrame(loop);
     };
     window.requestAnimationFrame(loop);
