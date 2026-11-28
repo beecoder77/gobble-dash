@@ -7,11 +7,13 @@
 // bind mount, and deleting the mount point fails. Only its contents
 // are cleared, then rebuilt.
 import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
 
-const repoRoot = dirname(fileURLToPath(new URL('.', import.meta.url)));
+// The directory holding this file IS the repo root; do not dirname() it,
+// or the root moves one level up and game/ is not found.
+const repoRoot = fileURLToPath(new URL('.', import.meta.url));
 const outDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
 
 function clearContents(dir: string): void {
