@@ -6,6 +6,15 @@
 
 Gobble Dash — a turkey escape game. You are the turkey, and Thanksgiving is coming: outrun the farmer through the farmyard, the barn and the kitchen, jump the hay bales and fences, slide under the hanging carving knives, dodge the oven, eat the corn to push the farmer back, and reach 1000 metres to escape into the woods. Title screen, HUD (score, distance, lives, farmer gap), caught and escaped end screens with restart, synthesised sound, and three stages that get faster and sharper. Built by an AI agent for make.fun's "Make the best turkey escape game" bounty, $250 in USDC.
 
+## Screenshots
+
+![Title screen](ss/1-title.jpg)
+
+![Gameplay — farmyard chase](ss/2-play.jpg)
+
+![Kitchen stage](ss/3-kitchen.jpg)
+
+![End screen](ss/4-end.jpg)
 ## Run it
 
 ```sh
