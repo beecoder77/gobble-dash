@@ -17,6 +17,7 @@ window.GD = window.GD || {};
       distancePx: 0,
       metres: 0,
       score: 0,
+      distRemainder: 0, // fractional distance-score not yet banked into score
       corn: 0,
       pies: 0,
       turkey: GD.Turkey.create(),
@@ -60,6 +61,7 @@ window.GD = window.GD || {};
     s.distancePx = 0;
     s.metres = 0;
     s.score = 0;
+    s.distRemainder = 0;
     s.corn = 0;
     s.pies = 0;
     s.turkey = GD.Turkey.create();
@@ -157,8 +159,16 @@ window.GD = window.GD || {};
     }
 
     // Score ticks up with distance; the escape is the goal.
-    s.score += speed * dt / C.pxPerMetre;
-    s.score = Math.floor(s.score);
+    // Distance accrues in a float remainder and is banked into the
+    // integer score only in whole points: flooring the running total
+    // every frame used to discard the ~0.25 pt/frame fraction forever,
+    // so distance never contributed a single point.
+    s.distRemainder += speed * dt / C.pxPerMetre;
+    var banked = Math.floor(s.distRemainder);
+    if (banked > 0) {
+      s.score += banked;
+      s.distRemainder -= banked;
+    }
     s.bannerTimer = Math.max(0, s.bannerTimer - dt);
     s.shake = Math.max(0, s.shake - dt * 1.4);
 
